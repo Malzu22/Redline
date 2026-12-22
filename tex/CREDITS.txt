@@ -1,0 +1,20 @@
+Ground textures used in Redline Command
+All are CC0 (public domain). Credit is not required, but thank you.
+
+grass   grass_green     by Nobiax / yughues ("Free tiling textures pack")
+dirt    ground_mud2     by Nobiax / yughues
+rockv   mntn_white      by Nobiax / yughues
+rockf   mntn_white2     by Nobiax / yughues
+sand    desert_sand     by Nobiax / yughues
+dry     ground_dry      by Nobiax / yughues
+rockd   mntn_canyon2o   by Nobiax / yughues
+gravel  stones_gray     by Nobiax / yughues
+ash     desert_cracks   by Nobiax / yughues
+cinder  stones_brown    by Nobiax / yughues
+rocka   mntn_black      by Nobiax / yughues
+slab    space_metal     by Nobiax / yughues
+snow    snow_bumpy      by rubberduck ("50 free textures")
+
+Some were recoloured by CryHam for Stunt Rally (also CC0) and found in its
+repository: https://github.com/stuntrally/stuntrally3 (data/textures/terrain)
+Here they were evened out, recoloured to match each map, and packed.
