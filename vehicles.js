@@ -557,6 +557,62 @@ export default K => {
     const s = q(t); c.push(s); for (const e of [1, -1]) { const i = A(); i.lathe([[.06, -.03], [.065, 0], [.045, .045], [0, .06]], 0, 0, 0, W, { seg: 10, ...WA }).lathe([[.066, 0], [.068, .004], [.064, .01]], 0, 0, 0, AM, { seg: 10, ...G }).each(7, .155, (o, r, a) => i.box(.2, .01, .075, o, 0, r, 2369579, { b: 0, ry: -a, rx: .45, tex: 0, metal: .5 })); c.push(q(i, (o, r) => { r.y = (o.t || 0) * 30 * e; }, e * .64, .18, -.12, s)); } return c;
   };
 
+  /* ======== nations: drone, sky fortress, lion tank, mine ======== */
+  const rotor = (r, n, col = 2369579) => { const i = A(), h = r * .24; i.lathe([[h, -h * .5], [h * 1.08, 0], [h * .7, h * .7], [0, h]], 0, 0, 0, W, { seg: 10, ...WA }).lathe([[h * 1.1, 0], [h * 1.14, h * .07], [h * 1.06, h * .16]], 0, 0, 0, AM, { seg: 10, ...G }).each(n, r * .6, (x, z, a) => i.box(r * .78, .01, r * .26, x, 0, z, col, { b: 0, ry: -a, rx: .45, tex: 0, metal: .5 })); return i; };
+  const duct = (t, x, y, z, r, n = 6, team = 0) => { const h = r * .34; t.lathe([[r, -h], [r * 1.1, -h * .7], [r * 1.12, h * .5], [r * 1.07, h * .95], [r * .92, h * .85], [r * .88, 0], [r * .92, -h * .85], [r, -h]], x, y, z, D, { seg: 20, ...DA }).lathe([[r * .93, 0], [r * .97, .002], [r * .97, .01], [r * .93, .01]], x, y + h * .92, z, AM, { seg: 20, ...G }); for (let i = 0; i < n; i++) { const a = i / n * 2 * pi + pi / n, s = A(), w = r * 1.86 * Math.sin(pi / n) * .86; s.hull([[-w / 2, r * 1.05], [w / 2, r * 1.05], [w * .46, r * 1.22], [-w * .46, r * 1.22]], [[-w / 2, r], [w / 2, r], [w * .42, r * 1.13], [-w * .42, r * 1.13]], y - h * .8, y + h, team && i % 3 === 0 ? TC : W, { b: .008, ...(team && i % 3 === 0 ? TO : WA) }).box(w * .34, .012, .012, 0, y, r * 1.21, AM, g8); stamp(t, s, a, x, 0, z); } t.each(3, r * .44, (u, v, a) => t.box(r * .88, .02, r * .1, x + u, y - h * .75, z + v, D2, { b: 0, ry: -a, ...MT })); };
+  const spinY = (v, s = 1) => (p, o) => { o.y = (p.t || 0) * v * s; };
+  const drone = () => {
+    const c = [], t = A(), F = [];
+    body8(t, [[.36, 0, .02, .05, .03], [.22, 0, .035, .11, .06], [-.14, 0, .04, .115, .07], [-.34, 0, .06, .05, .04]], D, DA);
+    sec(t, [.33, 0, .045, .07, .045], [.05, 0, .07, .118, .062], W, WA); sec(t, [.03, 0, .07, .118, .062], [-.2, 0, .08, .1, .056], TC, TO); sec(t, [-.22, 0, .08, .085, .05], [-.37, 0, .08, .045, .035], W, WA);
+    t.box(.1, .034, .02, 0, .02, .35, D, N).box(.07, .016, .014, 0, .029, .362, AM, G); for (let i = 0; i < 3; i++) t.box(.07, .008, .012, 0, .135, -.03 - i * .045, D2, N);
+    for (const a of [1, -1]) for (const z of [.2, -.24]) { t.rod([a * .08, .05, z * .6], [a * .24, .06, z], .022, D2, { seg: 6 }).box(.05, .03, .06, a * .16, .045, z * .8, W, { b: .006, ...WA }); duct(t, a * .33, .06, z, .125, 5, 1); F.push([a * .33, z, a * (z > 0 ? 1 : -1)]); }
+    t.prism([[-.42, .08], [-.28, .08], [-.38, .22], [-.44, .22]], .022, 0, 0, 0, TC, { b: .005, ...TO });
+    const s = q(t); c.push(s); for (const [x, z, d] of F) c.push(q(rotor(.115, 5), spinY(34, d), x, .06, z, s));
+    c.push(q(A().sph(.04, 0, 0, 0, D, { seg: 8, ring: 6, ...DA }).mir(a => a), (p, o) => { o.y = S((p.t || 0) * 1.3 + (p.seed || 0) * 8) * .3; }, 0, -.02, .2, s));
+    const g = A(); g.mir(a => g.bar([[-.06, .016], [-.05, .022], [.06, .022], [.07, .013], [.19, .012], [.19, .018], [.22, .018], [.22, .007]], a * .09, -.05, .08, D, { seg: 7, ...DA }).tube(.017, .008, a * .09, -.05, .3, AM, { ...G, seg: 6 })); c.push(q(g, null, 0, 0, 0, s)); return c;
+  };
+  const skyfort = () => {
+    const c = [], t = A();
+    body8(t, [[1.5, 0, .02, .1, .07], [1.18, 0, .04, .3, .17], [.5, 0, .06, .46, .25], [-.72, 0, .06, .46, .26], [-1.22, 0, .12, .28, .18], [-1.5, 0, .16, .12, .1]], D, DA);
+    /* white armor shells with black seams */
+    sec(t, [1.56, 0, .03, .08, .05], [1.22, 0, .05, .26, .15], W, WA); const L = [[1.18, 0, .05, .3, .17], [.86, 0, .055, .385, .215], [.5, 0, .06, .47, .255], [.1, 0, .062, .475, .262], [-.3, 0, .063, .475, .265], [-.72, 0, .065, .47, .265], [-1.0, 0, .095, .375, .222], [-1.24, 0, .12, .285, .185]].map(oct);
+    for (const a of [1, -1]) for (let i = 0; i < 7; i++) for (const [e, g] of [a > 0 ? [4, 5] : [7, 6], a > 0 ? [3, 4] : [0, 7], a > 0 ? [2, 3] : [1, 0]]) { const m = g === (a > 0 ? 5 : 6) && (i === 2 || i === 5); tile(t, [L[i][e], L[i + 1][e], L[i + 1][g], L[i][g]], [.04, .96, .06, .94], .016, m ? TC : W, m ? TO : WA); }
+    for (const a of [1, -1]) for (let i = 0; i < 9; i++) t.box(.012, .035, .09, a * .484, .09, .62 - i * .15, i % 3 ? AM : D2, i % 3 ? g8 : N);
+    /* bridge */
+    t.hull(rc(.5, .74, .14, 0, -.42), rc(.4, .56, .12, 0, -.44), .3, .5, W, { b: .02, ...WA }).hull(rc(.36, .4, .1, 0, -.36), rc(.3, .3, .08, 0, -.4), .5, .66, D, { b: .014, ...DA }).box(.28, .05, .02, 0, .56, -.17, 791572, { b: 0, tex: 0, metal: 1 }).hull(rc(.38, .34, .1, 0, -.42), rc(.3, .24, .08, 0, -.44), .655, .7, TC, { b: .008, ...TO }).box(.24, .012, .014, 0, .53, -.165, AM, G);
+    t.rod([.1, .7, -.5], [.1, 1.02, -.52], .009, W, { seg: 4 }).rod([-.1, .7, -.5], [-.1, .92, -.52], .009, W, { seg: 4 });
+    t.box(.3, .02, .5, 0, .308, .5, D2, { b: .006, ...DA }); for (let i = 0; i < 5; i++) t.box(.2, .012, .03, 0, .328, .32 + i * .09, i % 2 ? AM : D, i % 2 ? g8 : N);
+    /* four lifting fans on armored arms */
+    const F = []; for (const a of [1, -1]) {
+      for (const z of [.72, -.78]) { const y = .1; t.hull([[a * .36, z + .24], [a * .36, z - .24], [a * .7, z - .15], [a * .7, z + .15]], [[a * .36, z + .2], [a * .36, z - .2], [a * .68, z - .12], [a * .68, z + .12]], y - .07, y + .07, D, { b: .012, ...DA }).hull([[a * .42, z + .17], [a * .42, z - .17], [a * .66, z - .1], [a * .66, z + .1]], [[a * .42, z + .15], [a * .42, z - .15], [a * .65, z - .09], [a * .65, z + .09]], y + .06, y + .1, W, { b: .008, ...WA }); duct(t, a * 1.02, y, z, .34, 7, 1); F.push([a * 1.02, y, z, a * (z > 0 ? 1 : -1)]); t.box(.03, .04, .05, a * 1.44, y, z, AM, { em: 2.2, b: 0, tex: 0 }); }
+      /* side armor and missile boxes */ plate(t, a, a * .5, [[.44, .2], [-.5, .2], [-.42, -.06], [.34, -.06]], { t: .05, team: 1 }); const P = A(); P.box(.22, .16, .42, 0, 0, 0, W, { b: .016, ...WA }).box(.19, .13, .02, 0, .015, .21, D, N); for (let i = 0; i < 6; i++) { const x = (i % 3 - 1) * .058, y = i > 2 ? .115 : .05; P.tube(.022, .006, x, y, .218, f.blk, { seg: 7, tex: 0 }).bar([[.2, .016], [.236, .003]], x, y, 0, AM, { seg: 6, ...G }); } stamp(t, P, 0, a * .4, .3, .02);
+      t.prism([[-1.62, .14], [-1.12, .16], [-1.4, .66], [-1.62, .66]], .045, a * .2, 0, 0, TC, { b: .008, rz: -a * .22, ...TO }).prism([[-1.56, .2], [-1.22, .22], [-1.4, .42], [-1.54, .42]], .06, a * .2, 0, 0, W, { b: .006, rz: -a * .22, ...WA }).bar([[-1.6, .06], [-1.6, .085], [-1.42, .09]], a * .1, .16, 0, BZ, { seg: 11, ...MT }).tube(.062, .008, a * .1, .16, -1.585, AM, { em: 2, seg: 10, tex: 0 }); }
+    t.hull(rc(.62, 1.1, .16, 0, .06), rc(.7, 1.3, .18, 0, .04), -.27, -.18, D2, { b: .014, ...DA }); for (const z of [-.6, .7]) t.box(.3, .02, .1, 0, -.29, z, AM, g8);
+    const s = q(t); c.push(s); for (const [x, y, z, d] of F) c.push(q(rotor(.31, 7), spinY(20, d), x, y, z, s));
+    /* belly turret */
+    const u = A(); u.lathe([[.26, .06], [.28, 0], [.24, -.1], [.13, -.16], [0, -.17]], 0, 0, 0, D, { seg: 18, ...DA }).hull(rc(.38, .42, .12), rc(.3, .34, .1), -.02, -.12, W, { b: .012, ...WA }).box(.12, .03, .02, 0, -.09, .2, AM, G); const U = q(u, Ut, 0, -.28, .3, s); c.push(U); for (const a of [1, -1]) c.push(q(barrel(.042, .66), Ft(.16, a), a * .11, -.35, .42, U));
+    return c;
+  };
+  const lion = () => {
+    const c = [], [F, R] = axles(c, { x: .405, r: .165, w: .15, zs: [.55, .19, -.19, -.55], steer: 2 }), h = A();
+    F.box(.5, .1, 1.3, 0, .13, 0, D, { b: .014, ...MT });
+    /* low wedge hull, all slopes */
+    h.hull(mirr([[.12, .86], [.27, .7], [.3, .1], [.3, -.62], [.2, -.8]]), mirr([[.14, .8], [.31, .62], [.34, .1], [.34, -.62], [.24, -.8]]), .16, .33, D, DA).hull(mirr([[.13, .84], [.3, .66], [.34, .3], [.34, -.62], [.24, -.8]]), mirr([[.1, .5, .43], [.22, .42, .45], [.27, .26, .46], [.28, -.58, .47], [.18, -.74, .46]]), .325, .47, W, WA);
+    h.hull(mirr([[.08, .7], [.2, .6], [.24, .42], [.08, .44]]), mirr([[.07, .56, .425], [.15, .5, .43], [.18, .4, .455], [.07, .42, .46]]), .37, .44, TC, { b: .006, ...TO }); h.box(.3, .012, .012, 0, .27, .845, AM, G).box(.4, .05, .05, 0, .18, .83, D2, { b: .008, ...DA });
+    for (const a of [1, -1]) {
+      lampF(h, a * .2, .315, .78, .07, .03); plate(h, a, a * .47, [[.8, .33], [.66, .43], [.05, .455], [.05, .34], [.36, .335], [.42, .29], [.72, .27]], { t: .05, low: 0, b: .009 }); plate(h, a, a * .47, [[.02, .455], [-.78, .47], [-.86, .38], [-.72, .29], [-.42, .335], [.02, .34]], { t: .05, low: 0, team: 1, b: .009 });
+      h.box(.13, .03, 1.4, a * .4, .4, 0, D, { b: .008, ...DA }); seg(h, [a * .5, .34, .64], [a * .5, .37, .1]); h.prism([[-.84, .44], [-.5, .46], [-.72, .64], [-.86, .62]], .028, a * .33, 0, 0, TC, { b: .007, ...TO }); h.exhaust(a * .13, .34, -.82, .034); h.box(.07, .05, .02, a * .27, .33, -.8, AM, g8); }
+    h.box(.62, .024, .1, 0, .625, -.78, W, { b: .008, rx: -.14, ...WA }).box(.4, .006, .03, 0, .652, -.78, AM, g8); h.mir(a => h.grille(a * .13, .468, -.52, .2, .18, 4));
+    const H = q(h, Nt(1.3), 0, 0, 0, R); c.push(H);
+    const t = A(), top = shell(t, { w: .27, f: .38, b: -.34, h: .165, box: 0 }); const U = q(t, Ut, 0, .47, -.06, H); c.push(U);
+    for (const a of [1, -1]) c.push(q(barrel(.034, .76), Ft(.16, a), a * .085, .57, .22, U)); t.box(.3, .1, .05, 0, .06, -.36, W, { b: .01, ...WA }).box(.16, .02, .012, 0, .1, -.388, AM, g8); roofGun(c, U, 0, .47 + top + .05, -.12, .7); mast(c, U, .14, .47 + top, -.28, .5); mast(c, U, -.14, .47 + top, -.26, .4); return c;
+  };
+  const mine = () => {
+    const c = [], t = A(); t.lathe([[.27, 0], [.29, .03], [.24, .075], [.1, .1], [0, .1]], 0, 0, 0, D, { seg: 16, ...DA }).each(6, .2, (x, z, n) => t.box(.09, .02, .05, x, .07, z, W, { b: .004, ry: -n, ...WA })).lathe([[.07, 0], [.07, .02], [.045, .035], [0, .038]], 0, .095, 0, TC, { seg: 10, ...TO }); const R = q(t); c.push(R);
+    c.push(q(A().sph(.022, 0, 0, 0, AM, { seg: 6, ring: 5, em: 2, tex: 0 }), (p, o) => { o.s = .5 + .8 * Math.max(0, S((p.spin || p.t || 0) * 3)); }, 0, .138, 0, R)); return c;
+  };
+
   const radar = () => {
     const c = [], t = A(), R = q(t); c.push(R); pad(t, 2, 2);
     core(t, 1.36, 1.1, .1, .46, 0, .12, .16); lid(t, 1.36, 1.1, .55, 0, .12, .16, .07); corners(t, 1.36, 1.1, 0, .12, .16, (s, w) => foot(s, w * .9, .1, .42, .1)); for (const d of [1, 3]) on(t, d, .68, s => skin(s, .78, .12, .42, { mid: 'slit', rows: 1, team: 1 }), 0, 0, .12); on(t, 2, .43, s => skin(s, 1.04, .12, .42));
@@ -680,8 +736,8 @@ export default K => {
     for (const [y, r, v] of [[2.1, 1, 1], [1.5, .78, -1.5]]) { const a = A(); a.lathe([[r, -.035], [r + .07, -.035], [r + .07, .035], [r, .035], [r, -.035]], 0, 0, 0, D2, { seg: 30, ...DA }).each(6, r + .04, (x, z, n, i) => a.box(.17, .14, .24, x, -.07, z, i % 2 ? W : D, { b: .02, ry: -n, ...(i % 2 ? WA : DA) }).box(.18, .04, .12, x, -.02, z, RD, { ...RG, ry: -n })); c.push(q(a, (p, o) => { o.y = (p.spin || 0) * v; o.x = S((p.spin || 0) * .7) * .1; o.dy = S((p.spin || 0) * .9 + y) * .06; }, 0, y, 0, R)); } return c;
   };
 
-  const ROLL = ['ltank', 'btank', 'goliath', 'arctank', 'railtank', 'arty', 'flaktrack', 'mlrs', 'buggy', 'harv', 'mcv'];
-  const all = { ltank, btank, goliath, arctank, railtank, arty, flaktrack, mlrs, buggy, harv, mcv, hq, power, refinery, barracks, factory, depot, radar, repair, airfield, lab, reactor, silo, nukem, wall, bunker, cannon, sam, arctower, derrick, doomsday, hornet, bomber }, out = {};
+  const ROLL = ['ltank', 'btank', 'goliath', 'arctank', 'railtank', 'arty', 'flaktrack', 'mlrs', 'buggy', 'harv', 'mcv', 'lion'];
+  const all = { ltank, btank, goliath, arctank, railtank, arty, flaktrack, mlrs, buggy, harv, mcv, hq, power, refinery, barracks, factory, depot, radar, repair, airfield, lab, reactor, silo, nukem, wall, bunker, cannon, sam, arctower, derrick, doomsday, hornet, bomber, drone, skyfort, lion, mine }, out = {};
   const set = v => { hi = v; rs = 11; TC = v ? W : 14605266; TO = v ? WA : { team: .95, tex: 6, metal: .3 }; };
   for (const n in all) out[n] = v => { set(v === true); lite = !hi && !ROLL.includes(n); return all[n](); };
   return out;
